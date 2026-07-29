@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoalGuard - AI Smart Friction Copilot</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-background-glow"></div>
+    
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" fill="url(#brand-grad)" stroke="#0052FF" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M9 11L11 13L15 9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="brand-grad" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#0052FF" stop-opacity="0.8"/>
+                                <stop offset="1" stop-color="#7000FF" stop-opacity="0.9"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>Goal<span class="highlight">Guard</span></h1>
+                <span class="tagline">BMONI Copilot</span>
+            </div>
+            
+            <div class="controls-panel">
+                <!-- Sandbox Toggle -->
+                <div class="toggle-container">
+                    <span class="toggle-label" id="modeLabel">Sandbox Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="modeToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                
+                <!-- Status Badge -->
+                <div class="status-badge live" id="statusBadge">
+                    <span class="dot"></span>
+                    <span class="badge-text" id="statusText">Mock Demo</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Column: Balances & Goals -->
+            <section class="dashboard-column col-left">
+                
+                <!-- Balance Card -->
+                <div class="card glass balance-card">
+                    <div class="card-header">
+                        <span class="card-subtitle">Liquid Account Balance</span>
+                        <div class="bmoni-logo">
+                            <span class="bmoni-badge">BMONI Sandbox</span>
+                        </div>
+                    </div>
+                    <div class="balance-display">
+                        <span class="currency">₦</span>
+                        <span class="amount" id="balanceAmount">150,000</span>
+                    </div>
+                    <div class="account-meta">
+                        <span class="acc-num" id="accNumber">Wallet: Not Created</span>
+                        <span class="acc-type">Sandbox Ledger</span>
+                    </div>
+                </div>
+
+                <!-- BMONI Sandbox Onboarding Status Card -->
+                <div class="card glass bmoni-console-card">
+                    <div class="card-title-bar">
+                        <h2>BMONI Sandbox Status</h2>
+                        <span class="sandbox-status-text" id="bmoniGeneralStatus">Not Onboarded</span>
+                    </div>
+                    <p class="card-desc">Step-by-step developer integration sandbox sequence</p>
+                    
+                    <div class="bmoni-stepper">
+                        <!-- Step 1: Create User -->
+                        <div class="step-item" id="bmoniStep1">
+                            <div class="step-icon">1</div>
+                            <div class="step-details">
+                                <span class="step-title">Create Sandbox User</span>
+                                <span class="step-subtitle" id="bmoniUserDetail">POST /v1/users</span>
+                            </div>
+                            <div class="step-status" id="bmoniStatus1">Pending</div>
+                        </div>
+                        
+                        <!-- Step 2: Create Smart Wallet -->
+                        <div class="step-item" id="bmoniStep2">
+                            <div class="step-icon">2</div>
+                            <div class="step-details">
+                                <span class="step-title">Managed Smart Wallet</span>
+                                <span class="step-subtitle" id="bmoniWalletDetail">POST /v1/.../owner-proof-challenges</span>
+                            </div>
+                            <div class="step-status" id="bmoniStatus2">Pending</div>
+                        </div>
+                        
+                        <!-- Step 3: Sandbox KYC -->
+                        <div class="step-item" id="bmoniStep3">
+                            <div class="step-icon">3</div>
+                            <div class="step-details">
+                                <span class="step-title">Sandbox KYC Verification</span>
+                                <span class="step-subtitle" id="bmoniKycDetail">BVN: 22222222222 | Country: NGA</span>
+                            </div>
+                            <div class="step-status" id="bmoniStatus3">Pending</div>
+                        </div>
+                        
+                        <!-- Step 4: Activate NGN Rail -->
+                        <div class="step-item" id="bmoniStep4">
+                            <div class="step-icon">4</div>
+                            <div class="step-details">
+                                <span class="step-title">Activate NGN Rail & Fund</span>
+                                <span class="step-subtitle" id="bmoniRailDetail">POST /v1/.../onboarding/start-nigeria</span>
+                            </div>
+                            <div class="step-status" id="bmoniStatus4">Pending</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary btn-full" id="runOnboardingBtn">
+                        <span>Run Sandbox Auto-Setup</span>
+                        <span class="btn-spinner hidden" id="onboardingSpinner"></span>
+                    </button>
+                </div>
+
+                <!-- Savings Goal Vaults Card -->
+                <div class="card glass vaults-card">
+                    <div class="card-title-bar">
+                        <h2>Active Goal Vaults</h2>
+                        <span class="vault-count" id="vaultCount">1 Vault</span>
+                    </div>
+                    
+                    <div class="vaults-list" id="vaultsList">
+                        <!-- Default Vault (Will be rendered dynamically, template here for design reference) -->
+                        <div class="vault-item" id="defaultVault">
+                            <div class="vault-info">
+                                <div class="vault-header">
+                                    <span class="vault-name">Course Certification</span>
+                                    <span class="vault-percentage">65%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <div class="vault-footer">
+                                    <span class="vault-saved">₦65,000 saved</span>
+                                    <span class="vault-target">of ₦100,000</span>
+                                </div>
+                                <div class="vault-deadline">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    Target date: Aug 20, 2026 (22 days remaining)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create New Vault Accordion -->
+                    <div class="new-vault-section">
+                        <button class="btn btn-secondary-outline btn-full" id="toggleNewVaultBtn">
+                            + Create Savings Vault
+                        </button>
+                        <form id="newVaultForm" class="vault-form hidden">
+                            <div class="form-group">
+                                <label for="vaultNameInput">Goal Name</label>
+                                <input type="text" id="vaultNameInput" placeholder="e.g., Laptop, Rent, School Fees" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vaultTargetInput">Target (₦)</label>
+                                    <input type="number" id="vaultTargetInput" placeholder="50,000" min="1000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="vaultDaysInput">Days remaining</label>
+                                    <input type="number" id="vaultDaysInput" placeholder="30" min="1" required>
+                                </div>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit" class="btn btn-primary">Create Vault</button>
+                                <button type="button" class="btn btn-text" id="cancelVaultBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Right Column: Transfers & Activity -->
+            <section class="dashboard-column col-right">
+                
+                <!-- Transfer Form Card -->
+                <div class="card glass transfer-card">
+                    <h2>Initiate Outbound Payout</h2>
+                    <p class="card-desc">Transfer will go through GoalGuard AI to check against your active goals.</p>
+                    
+                    <form id="transferForm">
+                        <div class="form-group">
+                            <label for="recipientName">Recipient Account Name</label>
+                            <input type="text" id="recipientName" placeholder="Tunde Bakare" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bankName">Recipient Bank</label>
+                                <select id="bankName">
+                                    <option value="BMONI Bank">BMONI Sandbox Bank</option>
+                                    <option value="Access Bank">Access Bank</option>
+                                    <option value="GTBank">Guaranty Trust Bank</option>
+                                    <option value="Zenith Bank">Zenith Bank</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="accountNum">Account Number</label>
+                                <input type="text" id="accountNum" placeholder="0123456789" maxlength="10" pattern="\d{10}" title="Must be a 10-digit number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transferCategory">Spend Category</label>
+                                <select id="transferCategory">
+                                    <option value="Entertainment & Dining">Entertainment & Dining</option>
+                                    <option value="Electronics & Tech">Electronics & Tech</option>
+                                    <option value="Fashion & Shopping">Fashion & Shopping</option>
+                                    <option value="Utilities & Rent">Utilities & Rent</option>
+                                    <option value="Family & Charity">Family & Charity</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transferAmount">Amount (₦)</label>
+                                <input type="number" id="transferAmount" placeholder="25,000" min="500" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="sendBtn">
+                            <span>Send Money</span>
+                            <span class="btn-spinner hidden" id="sendSpinner"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Recent Transactions Ledger -->
+                <div class="card glass ledger-card">
+                    <h2>Recent Transaction Ledger</h2>
+                    <div class="ledger-list" id="ledgerList">
+                        <!-- Simulated Transactions -->
+                        <div class="ledger-item">
+                            <div class="ledger-icon debit">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </div>
+                            <div class="ledger-details">
+                                <span class="ledger-name">Netflix Subscription</span>
+                                <span class="ledger-category">Entertainment</span>
+                            </div>
+                            <div class="ledger-amount debit">- ₦4,400</div>
+                        </div>
+                        <div class="ledger-item">
+                            <div class="ledger-icon credit">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                            </div>
+                            <div class="ledger-details">
+                                <span class="ledger-name">Salary Inflow (Sandbox)</span>
+                                <span class="ledger-category">Salary</span>
+                            </div>
+                            <div class="ledger-amount credit">+ ₦100,000</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Bottom Banner / Credits -->
+        <footer class="app-footer">
+            <p>Built with BMONI Sandbox Core APIs & AI Trade-Off Explainer. GoalGuard © 2026.</p>
+        </footer>
+    </div>
+
+    <!-- Friction Intercept Dialog (Modal) -->
+    <div class="modal-overlay hidden" id="interceptModal">
+        <div class="modal-card">
+            <div class="modal-glow"></div>
+            
+            <div class="modal-header">
+                <div class="modal-shield">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M12 8V13" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="12" cy="17" r="1.25" fill="#F59E0B"/>
+                    </svg>
+                </div>
+                <div class="modal-badge">GoalGuard Copilot Intercept</div>
+                <h2>Pause & Reflect</h2>
+            </div>
+            
+            <div class="modal-body">
+                <p class="modal-subtitle">AI Trade-off Explanation</p>
+                <div class="insight-box">
+                    <p id="insightText">Evaluating spending choices...</p>
+                </div>
+                
+                <div class="privacy-note">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <span>Privacy Shield: PII stripped. AI only processed transaction metadata.</span>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <!-- Smart Nudge Alternative -->
+                <button type="button" class="btn btn-accent btn-full" id="adjustBtn">
+                    Send Suggested Amount Instead
+                </button>
+                
+                <!-- Proceed Anyway -->
+                <button type="button" class="btn btn-secondary btn-full" id="proceedBtn">
+                    Proceed with Full Amount
+                </button>
+                
+                <!-- Cancel -->
+                <button type="button" class="btn btn-text" id="cancelBtn">
+                    Cancel Transfer & Keep Savings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast hidden" id="toast">
+        <span id="toastMessage">Action successful</span>
+    </div>
+
+    <!-- App JavaScript files -->
+    <script type="module" src="app.ts"></script>
+</body>
+</html>
